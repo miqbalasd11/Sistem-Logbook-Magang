@@ -7,58 +7,58 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 class Kegiatan extends Model
 {
-    protected $table = 'kegiatan';
+	protected $table = "kegiatan";
 
-    protected $fillable = [
-        'tanggal',
-        'pic',
-        'uraian_kegiatan',
-        'hasil_capaian',
-        'keterangan',
-    ];
+	protected $fillable = [
+		"tanggal",
+		"pic",
+		"uraian_kegiatan",
+		"hasil_capaian",
+		"keterangan",
+	];
 
-    protected function casts(): array
-    {
-        return [
-            'tanggal' => 'date',
-        ];
-    }
+	protected function casts(): array
+	{
+		return [
+			"tanggal" => "date",
+		];
+	}
 
-    public function mahasiswa(): BelongsToMany
-    {
-        return $this->belongsToMany(
-            Mahasiswa::class,
-            'kegiatan_mahasiswa'
-        )->withTimestamps();
-    }
+	public function mahasiswa(): BelongsToMany
+	{
+		return $this->belongsToMany(
+			Mahasiswa::class,
+			"kegiatan_mahasiswa",
+		)->withTimestamps();
+	}
 
-    /**
-     * Label PIC.
-     */
-    public function getPicLabelAttribute(): string
-    {
-        return match ($this->pic) {
-            'individu' => 'Individu',
-            'team' => 'Team',
-            default => '-',
-        };
-    }
+	/**
+	 * Label PIC.
+	 */
+	public function getPicLabelAttribute(): string
+	{
+		return match ($this->pic) {
+			"individu" => "Individu",
+			"team" => "Team",
+			default => "-",
+		};
+	}
 
-    /**
-     * Label hasil capaian.
-     */
-    public function getHasilCapaianLabelAttribute(): string
-    {
-        return match ($this->hasil_capaian) {
-            'proses' => 'Dalam Proses',
-            'selesai' => 'Selesai',
-            'revisi' => 'Revisi',
-            'ditunda' => 'Ditunda',
-            default => '-',
-        };
-    }
+	/**
+	 * Label hasil capaian.
+	 */
+	public function getHasilCapaianLabelAttribute(): string
+	{
+		return match ($this->hasil_capaian) {
+			"proses" => "Sedang Dikerjakan",
+			"selesai" => "Selesai",
+			"revisi" => "Perlu Revisi",
+			"ditunda" => "Ditunda",
+			default => "-",
+		};
+	}
 
-    /**
+	/**
      * Warna badge Bootstrap.
 
     public function getHasilCapaianBadgeAttribute(): string
