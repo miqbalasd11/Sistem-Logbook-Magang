@@ -113,37 +113,28 @@
                             </td>
 
                             <td>
-                                <strong> {{ $item->pic_label }} </strong>
-
-                                <hr class="my-2" />
-
-                                @foreach($item->mahasiswa as $m) • {{ $m->nama
-                                }}
-
-                                <br />
-
-                                @endforeach
+                                @if($item->pic === 'team') {{ $item->pic_label
+                                }} @else {{
+                                $item->mahasiswa->pluck('nama')->join(', ') }}
+                                @endif
                             </td>
-
                             <td>
-                                {!! nl2br(e($item->uraian_kegiatan)) !!}
+                                {!! nl2br(e(collect(explode("\n",
+                                $item->uraian_kegiatan))->map(fn($line) =>
+                                ucfirst(trim($line)))->implode("\n"))) !!}
                                 @if($item->keterangan)
-
-                                <br />
-                                <br />
-
+                                <br /><br />
                                 <strong>Keterangan :</strong>
-
                                 <br />
-
-                                {!! nl2br(e($item->keterangan)) !!} @endif
+                                {!! nl2br(e(collect(explode("\n",
+                                $item->keterangan))->map(fn($line) =>
+                                ucfirst(trim($line)))->implode("\n"))) !!}
+                                @endif
                             </td>
 
                             <td class="text-center">
-
-    {{ $item->hasil_capaian_label }}
-
-    </td>
+                                {{ $item->hasil_capaian_label }}
+                            </td>
                         </tr>
 
                         @empty

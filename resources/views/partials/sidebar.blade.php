@@ -49,5 +49,13 @@
             </a>
         </li>
 
+        <li class="nav-item">
+            <a href="{{ route('dokumentasi.index') }}"
+               class="nav-link {{ request()->routeIs('dokumentasi.*') ? 'active' : '' }}">
+                <i class="bi bi-image"></i>
+                Dokumentasi
+            </a>
+        </li>
+
     </ul>
 </div>
