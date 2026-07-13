@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Kegiatan extends Model
 {
@@ -71,4 +72,9 @@ class Kegiatan extends Model
             default => 'secondary',
         };
     }     */
+
+	public function dokumentasi(): HasMany
+	{
+		return $this->hasMany(Dokumentasi::class);
+	}
 }
